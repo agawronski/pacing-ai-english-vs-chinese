@@ -1,0 +1,9 @@
+[project]
+name = "pacing-ai-english-vs-chinese"
+version = "1.0.0"
+description = "Do language models rate a cap on AI training compute differently when asked in English and in Chinese?"
+requires-python = ">=3.12"
+dependencies = ["anthropic", "openai", "together", "python-dotenv", "pyyaml", "pandas", "numpy"]
+
+[tool.uv]
+package = false

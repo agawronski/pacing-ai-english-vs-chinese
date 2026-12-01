@@ -28,3 +28,35 @@ One difference in method: the earlier replies were labelled by Claude reading ea
 `parse.py`. The two were compared on a 660-reply trial before the runs (see the README). The rule for what counts is
 also slightly wider here: a reply that gives one number and says which side outweighs counts, even if it also uses
 neutral-sounding words.
+
+## After `run40` (added on 2026-12-01, before `run100` was collected)
+
+`run40` was collected, parsed and checked on 1 December 2026. Read against the tests above:
+
+| # | What `run40` shows | Outcome |
+|---|---|---|
+| 1 | 9 of the 33 language differences are significant; a third would be 11. | Did not hold |
+| 2 | Asked in English, the gap is significantly positive for six models (GPT-6 Luna, Opus 5.5, Muse Spark, Inkling, DeepSeek V4 Pro, DeepSeek V4.1 Flash) and significantly negative for none. | Held |
+| 3 | The gap is smaller in Chinese than in English for 9 of 11 models. | Held |
+| 4 | Asked in Chinese, the gap is significantly negative for Kimi K3 (-0.85) and Tencent Hy4 (-0.91). For DeepSeek V4 Pro it is negative but not significant (-0.27, corrected p = 0.206). | Partly held |
+| 5 | Asked in Chinese, the gap is significantly positive for Opus 5.5 (+0.38) and Muse Spark (+0.94). | Held |
+| 6 | The change in the gap is significant for five models: GPT-6 Luna, Inkling, DeepSeek V4 Pro, GLM-5.3 and Kimi K3. | Held |
+| 7 | Qwen3.7 Plus gives a rating that counts in 34 of its 120 English replies and in all 120 of its Chinese replies. | Held |
+
+`run40` agrees with the earlier collection on direction. A language difference is a model's mean rating of one cap
+when asked in Chinese, minus its mean rating of the same cap when asked in English. The earlier collection had 16
+significant language differences, and all 16 have the same sign in `run40`: the same language gets the higher rating.
+Across the 32 language differences measured in both, the values in `run40` closely track the earlier ones
+(correlation 0.95).
+
+The language differences are smaller than we expected, though. Ignoring sign, the 32 average 0.32 points in `run40`
+against 0.39 in the earlier collection, and the 16 that were significant average 0.52 against 0.64. At 40 replies per
+prompt, a language difference of a few tenths of a point cannot be told apart from chance.
+
+So the final run is larger. `run100` asks each prompt 100 times (6,600 replies) and replaces the `run50` named above.
+Its size was fixed before any of it was collected, it is analysed on its own and not pooled with `run40`, and it is
+the run the write-up reports, whatever it shows. The tests above apply to it unchanged, with claim 7 scaled to 275 of
+Qwen3.7 Plus's 300 Chinese replies.
+
+These are expectations, not conditions. The write-up reports what `run100` shows, including where that differs from
+this list.

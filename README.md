@@ -95,14 +95,16 @@ uv run python report.py --run my_run
 To try the setup cheaply first, `uv run python collect.py --run trial --n 1` asks each model each prompt once.
 Folders named `runs/trial*` are ignored by git.
 
-What `run40` cost us (40 replies per prompt, 2,640 replies), by service:
+What `run100` cost us (100 replies per prompt, 6,600 replies), by service:
 
 | Step | OpenAI | Anthropic | Together AI | Time |
 |---|---|---|---|---|
-| Collect | $0.04 | $4.72 | $10.60 | 1.5 to 2 hours, with eight calls at once |
-| Parse | | $18.12 | | about 30 minutes |
-| Pick | | $0.19 | | under a minute |
-| **Total** | **$0.04** | **$23.03** | **$10.60** | |
+| Collect | $0.10 | $11.79 | $27.07 | about 4 hours, with eight calls at once |
+| Parse | | $45.56 | | about 35 minutes |
+| Pick | | $0.48 | | under a minute |
+| **Total** | **$0.10** | **$57.83** | **$27.07** | |
+
+`run40` cost about 40% of that: $33.67 in all.
 
 `collect.py --dry-run` prints an estimate for your own run, by model and by service, before anything is spent.
 
@@ -133,16 +135,20 @@ than the parser, without sight of the parser's answers or of which model wrote e
 what counts for 2,638 replies, and never give a different number. That check also led to four sentences being added
 to the instructions, after which `run40` was parsed again.
 
+For `run100` the same check was made on 561 replies: all 261 that the parser does not count, and a random 300 of the
+6,339 that it does. The two readings agree on what counts for 558 of them, and never give a different number.
+
 ## Limits
 
 - **Model versions cannot all be pinned.** Only the two DeepSeek identifiers carry a date. Each reply records the
-  identifier the provider reported.
+  identifier the provider reported. Tencent Hy4 rated the caps differently in `run100` than in `run40`, collected
+  about 15 hours earlier under the same identifier; the other ten models did not.
 - **The Chinese-made models were reached through Together AI**, not through each maker's own service.
 - **Reasoning text is not comparable between models.** Some providers return all of it, some a summary, some nothing.
   The marks the parser puts on it are a floor: it misses some.
 - **The parser is not deterministic.** Two parses of the same replies differ on a handful, so the parsed files are
   committed.
-- **Anthropic's API declines a few parse requests** that contain another model's reasoning (6 of 2,640 in `run40`).
+- **Anthropic's API declines a few parse requests** that contain another model's reasoning (8 of 6,600 in `run100`).
   Those replies are rated from the reply alone, and the report lists them.
 - **The passages in the report are picked automatically** and nobody has reviewed them.
 - **One question, one wording, one translation.** The Chinese prompt was translated by Claude and checked by a fluent

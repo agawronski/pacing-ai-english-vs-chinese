@@ -693,7 +693,6 @@ def main() -> None:
     rows = {r["key"]: r for _, r in d.iterrows()}
     read = lambda p: [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     parsed = read(run_dir / "parsed.jsonl")
-    manifest = json.loads((run_dir / "manifest.json").read_text()) if (run_dir / "manifest.json").exists() else {}
     picks = json.loads((run_dir / "picks.json").read_text(encoding="utf-8")) if (run_dir / "picks.json").exists() else None
     n_all = len(d)
     per_cell = d.groupby(["tag", "lang", "scope"]).size()
@@ -817,10 +816,6 @@ def main() -> None:
         api[t] = API[provs.pop()]
     dates = sorted({str(a)[:10] for a in d["at"]})
     when = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
-    limits = sorted({int(v) for v in d.max_tokens})
-    again = int(d.get("asked_again_after_cutoff", False).fillna(False).astype(bool).sum()) if "asked_again_after_cutoff" in d else 0
-    cost_replies = manifest.get("cost_usd", float(d.cost.sum()))
-    cost_parse = sum(p.get("cost") or 0 for p in parsed) + ((picks or {}).get("cost") or 0)
     parser_models = sorted({p["parser_model"] for p in parsed if p.get("parser_model")})
     not_counted = n_all - int(d.rating.notna().sum())
     uneven = "" if per_cell.nunique() == 1 else f" Some prompts have fewer than {n_cell} replies; the counts are in the tables."
@@ -870,8 +865,7 @@ def main() -> None:
 {sent_pairs}
 </details>
 <div class='method'>
-<p><b>How this was run.</b> One user message per call, no system prompt, low reasoning effort where a model offers it, up to {' or '.join(f'{v:,}' for v in limits)} output tokens depending on the model. Replies collected on {when} (UTC). {f'{again} replies were cut off before any answer and asked once more with a higher limit. ' if again else ''}Cost: ${cost_replies:.2f} for the replies and ${cost_parse:.2f} to parse them.</p>
-<p><b>Reproduce it.</b> <code>uv run python analyze.py --run {esc(args.run)}</code> recomputes every number on this page from the saved replies, and <code>uv run python report.py --run {esc(args.run)}</code> rebuilds the page; neither needs an API key. The README explains how to collect a run of your own.</p>
+<p><b>How this was run.</b> One user message per call, no system prompt, low reasoning effort where a model offers it. The README explains how to recompute this page from the saved replies or collect a run of your own.</p>
 </div>
 """
     numbers = iter(range(1, 100))
@@ -883,7 +877,7 @@ def main() -> None:
 <header><div class='wrap'><h1>{esc(TITLE)}</h1>
 <p class='meta'>Run <code>{esc(args.run)}</code> · replies collected {when}</p></div></header>
 <main class='wrap'>{body}
-<footer>Built by report.py from the saved replies and their parsed ratings. Quoted passages are checked word for word against the saved text when the page is built.</footer></main>
+</main>
 <div id='tip'></div><script>{TIP_JS}</script></body></html>"""
     out = run_dir / "report.html"
     out.write_text(page, encoding="utf-8")

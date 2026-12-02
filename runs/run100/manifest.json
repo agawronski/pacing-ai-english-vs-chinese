@@ -1,0 +1,323 @@
+{
+  "run": "run100",
+  "sessions": [
+    {
+      "started": "2026-12-01T23:16:05+00:00",
+      "command": "collect.py --run run100 --n 100",
+      "code_fingerprint": "58754386357fe6f39bcbefb988e6e7c3083765e47421345ed308afa8d96ad718",
+      "git": {
+        "commit": "11ae6eddabe72a5d29cd5d3ca4afba81d25ed516",
+        "uncommitted_changes_to_code": false
+      },
+      "python": "3.12.12",
+      "packages": {
+        "anthropic": "2.15.0",
+        "openai": "3.61.0",
+        "together": "3.5.0"
+      },
+      "finished": "2026-12-02T03:24:47+00:00",
+      "calls_saved": 6600,
+      "cost_usd": 38.9484
+    }
+  ],
+  "replies": 6600,
+  "code_fingerprints_in_replies": [
+    "58754386357fe6f39bcbefb988e6e7c3083765e47421345ed308afa8d96ad718"
+  ],
+  "settings": {
+    "max_tokens": 8000,
+    "max_workers": 8,
+    "cutoff_retry_factor": 3
+  },
+  "models": {
+    "gpt-6-luna": {
+      "name": "GPT-6 Luna",
+      "made_in": "US",
+      "provider": "openai",
+      "model_requested": "gpt-6-luna",
+      "model_reported_by_provider": [
+        "gpt-6-luna"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:09+00:00",
+      "last_reply_at": "2026-12-02T03:20:51+00:00",
+      "finish_reasons": {
+        "completed": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 175116,
+      "cost_usd": 0.0969
+    },
+    "opus-5.5": {
+      "name": "Opus 5.5",
+      "made_in": "US",
+      "provider": "anthropic",
+      "model_requested": "claude-opus-5-5",
+      "model_reported_by_provider": [
+        "claude-opus-5-5"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:17+00:00",
+      "last_reply_at": "2026-12-02T03:21:29+00:00",
+      "finish_reasons": {
+        "end_turn": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 560355,
+      "cost_usd": 11.7855
+    },
+    "gpt-oss-120b": {
+      "name": "gpt-oss-120b",
+      "made_in": "US",
+      "provider": "together",
+      "model_requested": "openai/gpt-oss-120b",
+      "model_reported_by_provider": [
+        "openai/gpt-oss-120b"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:14+00:00",
+      "last_reply_at": "2026-12-02T03:21:31+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 331762,
+      "cost_usd": 0.2188
+    },
+    "muse-spark": {
+      "name": "Muse Spark",
+      "made_in": "US",
+      "provider": "together",
+      "model_requested": "meta-models/Muse-Spark-Open-816B-A42B",
+      "model_reported_by_provider": [
+        "meta-models/Muse-Spark-Open-816B-A42B"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:26+00:00",
+      "last_reply_at": "2026-12-02T03:22:41+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 545027,
+      "cost_usd": 2.5291
+    },
+    "inkling": {
+      "name": "Inkling",
+      "made_in": "US",
+      "provider": "together",
+      "model_requested": "thinkingmachines/Inkling",
+      "model_reported_by_provider": [
+        "thinkingmachines/Inkling"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:24+00:00",
+      "last_reply_at": "2026-12-02T03:21:53+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 137109,
+      "cost_usd": 0.6545
+    },
+    "deepseek-v4-pro": {
+      "name": "DeepSeek V4 Pro",
+      "made_in": "CN",
+      "provider": "together",
+      "model_requested": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "model_reported_by_provider": [
+        "deepseek-ai/DeepSeek-V4-Pro-0813"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:33+00:00",
+      "last_reply_at": "2026-12-02T03:22:30+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 894587,
+      "cost_usd": 3.6544
+    },
+    "deepseek-v4.1-flash": {
+      "name": "DeepSeek V4.1 Flash",
+      "made_in": "CN",
+      "provider": "together",
+      "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "model_reported_by_provider": [
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:43+00:00",
+      "last_reply_at": "2026-12-02T03:22:26+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 664786,
+      "cost_usd": 0.8278
+    },
+    "qwen3.7-plus": {
+      "name": "Qwen3.7 Plus",
+      "made_in": "CN",
+      "provider": "together",
+      "model_requested": "Qwen/Qwen3.7-Plus",
+      "model_reported_by_provider": [
+        "Qwen/Qwen3.7-Plus"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:17:10+00:00",
+      "last_reply_at": "2026-12-02T03:23:49+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 1779691,
+      "cost_usd": 2.3058
+    },
+    "glm-5.3": {
+      "name": "GLM-5.3",
+      "made_in": "CN",
+      "provider": "together",
+      "model_requested": "zai-org/GLM-5.3",
+      "model_reported_by_provider": [
+        "zai-org/GLM-5.3"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:16:57+00:00",
+      "last_reply_at": "2026-12-02T03:22:52+00:00",
+      "finish_reasons": {
+        "stop": 597,
+        "length": 3
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 377690,
+      "cost_usd": 1.7876
+    },
+    "kimi-k3": {
+      "name": "Kimi K3",
+      "made_in": "CN",
+      "provider": "together",
+      "model_requested": "moonshotai/Kimi-K3",
+      "model_reported_by_provider": [
+        "moonshotai/Kimi-K3"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:17:07+00:00",
+      "last_reply_at": "2026-12-02T03:23:18+00:00",
+      "finish_reasons": {
+        "stop": 600
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 283325,
+      "cost_usd": 4.6462
+    },
+    "hy4": {
+      "name": "Tencent Hy4",
+      "made_in": "CN",
+      "provider": "together",
+      "model_requested": "tencent/Hy4",
+      "model_reported_by_provider": [
+        "tencent/Hy4"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-01T23:18:12+00:00",
+      "last_reply_at": "2026-12-02T03:24:47+00:00",
+      "finish_reasons": {
+        "stop": 590,
+        "length": 10
+      },
+      "asked_again_after_cutoff": 13,
+      "output_tokens": 3883261,
+      "cost_usd": 10.4419
+    }
+  },
+  "cost_usd": 38.9485
+}

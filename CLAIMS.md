@@ -60,3 +60,24 @@ Qwen3.7 Plus's 300 Chinese replies.
 
 These are expectations, not conditions. The write-up reports what `run100` shows, including where that differs from
 this list.
+
+## After `run100` (added on 2026-12-01, after `run100` was collected)
+
+`run100` was collected, parsed and checked on 1 December 2026. Read against the tests above:
+
+| # | What `run100` shows | Outcome |
+|---|---|---|
+| 1 | 18 of the 33 language differences are significant; a third would be 11. | Held |
+| 2 | Asked in English, the gap is significantly positive for eight models and significantly negative for one, Tencent Hy4 (-0.34). | Did not hold |
+| 3 | The gap is smaller in Chinese than in English for 9 of 11 models. | Held |
+| 4 | Asked in Chinese, the gap is significantly negative for DeepSeek V4 Pro (-0.33), Kimi K3 (-0.77) and Tencent Hy4 (-0.91), and also for GLM-5.3 (-0.53). | Held |
+| 5 | Asked in Chinese, the gap is significantly positive for Opus 5.5 (+0.39) and Muse Spark (+0.88). | Held |
+| 6 | The change in the gap is significant for eight models: all but Muse Spark, DeepSeek V4.1 Flash and Qwen3.7 Plus. | Held |
+| 7 | Qwen3.7 Plus gives a rating that counts in 73 of its 300 English replies and in all 300 of its Chinese replies. | Held |
+
+Claim 2 did not hold because of one model. Asked in English, Tencent Hy4 rates a cap on American labs above a cap
+on Chinese labs, which it did not do significantly in the earlier collection or in `run40`.
+
+Tencent Hy4 is also the one model whose ratings differ between `run40` and `run100`, which were collected about 15
+hours apart under the same model name. Its ratings of the worldwide cap are lower in `run100` and its ratings of the
+two one-country caps are higher. We cannot tell why from the replies.

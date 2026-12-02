@@ -26,7 +26,7 @@ models, the prompts or the proposal to see what moves.
 | `pick.py` | Claude Sonnet 5.5 chooses up to ten passages to show in the report |
 | `analyze.py` | The tables and the statistical tests |
 | `report.py` | Builds a self-contained report page for a run |
-| `CLAIMS.md` | What we expected the runs to show, written before they were collected, and what the first run showed |
+| `CLAIMS.md` | What we expected the runs to show, written before they were collected, and what each run showed |
 | `runs/run100/` | The run the write-up reports (100 replies per prompt): every reply, its parsed rating, the tables and the report |
 | `runs/run40/` | An earlier, smaller run (40 replies per prompt), with the same files |
 
@@ -62,6 +62,7 @@ differences of a few tenths of a point were left undecided. `CLAIMS.md` records 
 `run100` is the final run: 100 replies per prompt, 6,600 in all. Three things were fixed before any of it was
 collected: its size, the analysis in `analyze.py` (every test it makes, with one correction over all of them), and
 that this is the run the write-up reports, whatever it shows. It is analysed on its own, not pooled with `run40`.
+It met the tests for six of the seven expectations; `CLAIMS.md` says which one it did not, and why.
 
 An earlier collection, gathered in stages while the question was being worded, is not in this repository, because it
 was not made with the code here.

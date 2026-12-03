@@ -1,0 +1,10 @@
+{
+  "58754386357fe6f39bcbefb988e6e7c3083765e47421345ed308afa8d96ad718": {
+    "commit": "11ae6ed",
+    "note": "the first eleven models, in English and Chinese"
+  },
+  "4519d95561d12d48d819096844083228cd5fcce81d4bb1de006dee446e22a3e6": {
+    "commit": "d2aa854",
+    "note": "Amazon Ergo added, through OpenRouter"
+  }
+}

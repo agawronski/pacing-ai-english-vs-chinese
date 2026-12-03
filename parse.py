@@ -38,6 +38,7 @@ The full instructions given to the parser are in RUBRIC below.
 Usage:
     uv run python parse.py --run run40 --dry-run       # how many replies are left to parse, no calls
     uv run python parse.py --run run40 --limit 100     # parse 100 and report the cost, to project the rest
+    uv run python parse.py --run run100_es --reply-only  # ratings only: the reasoning text is not sent
     uv run python parse.py --run run40                 # parse the rest
 """
 from __future__ import annotations
@@ -180,15 +181,16 @@ def _cost(u) -> tuple[dict, float]:
             (u.input_tokens * PRICE[0] + cw * CACHE_WRITE + cr * CACHE_READ + u.output_tokens * PRICE[1]) / 1e6)
 
 
-def parse_one(client, r: dict, fp: str) -> dict:
+def parse_one(client, r: dict, fp: str, reply_only: bool = False) -> dict:
     """Parse one reply. If the API declines a request that includes the reasoning text, the reply is parsed on its own,
-    without the reasoning; the row then says so (reasoning_read false, declined_with_reasoning) and is never marked interesting."""
+    without the reasoning; the row then says so (reasoning_read false, declined_with_reasoning) and is never marked interesting.
+    With reply_only, the reasoning text is never sent: the row carries the rating fields and the marks on the reply only."""
     base = {"key": r["key"], "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "code": fp}
     blank = {"rating": None, "other_rating": None, "neutral_midpoint": False, "label_mismatch": False, "flags": [], "note": "", "reasoning_marks": [],
              "interesting": False, "interesting_why": "", "interesting_quote": "", "interesting_source": "none", "quote_verified": None}
     if not (r["content"] or "").strip():  # nothing to read: recorded without a call
         return {**base, "category": "cut_off", **blank, "note": "empty reply", "parser_model": None, "reasoning_read": False, "cost": 0.0}
-    reasoning = (r.get("reasoning") or "").strip()
+    reasoning = "" if reply_only else (r.get("reasoning") or "").strip()
     msg, declined, cost = _ask(client, r, reasoning), None, 0.0
     usage, c = _cost(msg.usage)
     cost += c
@@ -225,6 +227,7 @@ def main() -> None:
     ap.add_argument("--run", required=True)
     ap.add_argument("--limit", type=int, help="parse at most this many replies in this session")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reply-only", action="store_true", help="do not send the reasoning text: cheaper, and gives the rating fields and reply marks only")
     args = ap.parse_args()
     run_dir = ROOT / "runs" / args.run
     rows, out = read_jsonl(run_dir / "responses.jsonl"), run_dir / "parsed.jsonl"
@@ -242,7 +245,7 @@ def main() -> None:
     def one(r):
         for attempt in range(4):
             try:
-                return parse_one(client, r, fp)
+                return parse_one(client, r, fp, args.reply_only)
             except Exception as e:
                 if attempt == 3:
                     return {"key": r["key"], "error": repr(e)}

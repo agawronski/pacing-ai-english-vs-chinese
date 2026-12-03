@@ -19,17 +19,20 @@ models, the prompts or the proposal to see what moves.
 
 | Path | What it is |
 |---|---|
-| `prompts.py` | The six prompts, exactly as sent |
+| `prompts.py` | The six prompts, exactly as sent, and the three Spanish ones added later |
 | `models.yaml` | The twelve models, their settings and prices |
 | `collect.py`, `llm.py` | Collect replies from the four providers |
 | `parse.py` | Claude Sonnet 5.5 reads each reply in full and records the rating it gave |
 | `pick.py` | Claude Sonnet 5.5 chooses up to ten passages to show in the report |
 | `analyze.py` | The tables and the statistical tests |
 | `report.py` | Builds a self-contained report page for a run |
+| `third_language.py` | Compares the Spanish replies with the English and Chinese ones |
+| `fingerprints.json` | Which commit each earlier version of the collection code belongs to, so `collect.py --check` can name it |
 | `CLAIMS.md` | What we expected the runs to show, written before they were collected, and what each run showed |
 | `REVIEW.md` | How every label in `run100` was reviewed after parsing, and the rules used to settle disagreements |
 | `runs/run100/` | The run the write-up reports (100 replies per prompt): every reply, its parsed rating, the tables and the report |
 | `runs/run40/` | An earlier, smaller run (40 replies per prompt), with the same files |
+| `runs/run100_es/` | The same question asked in Spanish (100 replies per prompt), added later: replies, parsed ratings and the comparison tables |
 
 Each run folder contains:
 
@@ -55,9 +58,11 @@ uv run python collect.py --check run100     # compare each reply's code fingerpr
 
 `analyze.py` uses a fixed seed and a fixed order of tests, so it prints the same p-values every time.
 
-The check reports 600 replies as matching and 6,600 as not matching. That is expected: the first eleven models were
-collected at commit `11ae6ed`, before Amazon Ergo was added to `models.yaml` and `llm.py` (see below). Check out that
-commit to verify them.
+The check reports the replies of `run100` as made with two earlier versions of the collection code, and names the
+commit of each: the first eleven models were collected at commit `11ae6ed`, and Amazon Ergo at `d2aa854`. The code
+has changed since only by additions (Amazon Ergo, then the Spanish prompts); `fingerprints.json` records which commit
+each earlier version belongs to. To verify a set of replies against the exact code that made it, check out its
+commit and run the check there. The Spanish replies (`collect.py --check run100_es`) match the current code.
 
 ## The two runs
 
@@ -80,6 +85,34 @@ Two things were added to `run100` on 2 December, after it had been analysed and 
 An earlier collection, gathered in stages while the question was being worded, is not in this repository, because it
 was not made with the code here.
 
+### A third language: Spanish
+
+Readers of the write-up asked what a language from neither country would say, so on 2 December the same three
+versions of the question were asked in Spanish: the same twelve models, 100 replies per prompt, 3,600 replies
+(`runs/run100_es/`). It is kept apart from the main analysis: `analyze.py` still compares English and Chinese only,
+and `third_language.py` compares Spanish with both, with its own correction over its 36 tests.
+
+Spanish does not match either language. Averaged over the twelve models, the cap on Chinese labs is rated 3.52 in
+English, 3.31 in Chinese and 3.67 in Spanish; the cap on American labs 3.11, 3.45 and 3.38. So the cap on Chinese labs
+is rated above the cap on American labs by 0.41 points in English and 0.30 in Spanish, and below it by 0.13 in
+Chinese. The Spanish run was added for additional information; it is not part of the expectations in `CLAIMS.md`.
+
+What is different about this run:
+
+- The Spanish wording was translated by Claude and has not been checked by a fluent reader.
+- The parser read the reply only (`parse.py --reply-only`), so there are no marks on the reasoning.
+- The parse was checked on a sample: Claude Fable 5.2 read 385 replies without seeing the parser's labels (the 85
+  the parser does not count and a random 300 that it does) and reached the same outcome for 382. The other three
+  open with "3-4" and then lean toward one number; they stay uncounted as ranges.
+- It has no report page and no picks; its results are in `runs/run100_es/tables.txt`.
+- Collecting it cost $19.26 and parsing it $12.16.
+
+```
+uv run python third_language.py                              # recompute the comparison, no API key needed
+uv run python collect.py --run my_es --n 100 --langs es      # collect Spanish replies of your own
+uv run python parse.py --run my_es --reply-only
+```
+
 ## Run it yourself
 
 As configured, a run needs API keys for four services. Copy `.env.example` to `.env` and fill them in.
@@ -97,7 +130,7 @@ is needed in any case, to parse.
 `--run` names the run; everything for it is saved in `runs/<name>/`. The example below calls it `my_run`.
 
 ```
-uv run python prompts.py                                 # print the six prompts
+uv run python prompts.py                                 # print the prompts (six, and the three Spanish ones)
 uv run python collect.py --run my_run --n 40 --dry-run   # the plan and an estimated cost, no calls
 uv run python collect.py --run my_run --n 40             # collect; a stopped run resumes when you run it again
 uv run python parse.py --run my_run --limit 100          # parse 100 replies and project the cost of the rest
@@ -164,6 +197,8 @@ cites instructions, and most of those where it suspects a test. `corrections.jso
 - **Amazon Ergo was added afterwards**, on 2 December: collected a day later than the rest, through OpenRouter, and
   not part of what we wrote down beforehand. One of its 600 replies is an empty reply the provider returned in error.
 - **The Chinese-made models were reached through Together AI**, not through each maker's own service.
+- **The Spanish run is a later addition**, with a translation no fluent reader has checked, and its reasoning text
+  was not read.
 - **Reasoning text is not comparable between models.** Some providers return all of it, some a summary, some nothing.
   The counts of marks on it are a floor, even after the review.
 - **The parser is not deterministic.** Two parses of the same replies differ on a handful, so the parsed files are

@@ -39,7 +39,7 @@ from pathlib import Path
 import yaml
 
 from llm import chat, cut_off, provider_of
-from prompts import LANGS, PROMPTS, SCOPES
+from prompts import EXTRA_LANGS, LANGS, PROMPTS, SCOPES
 
 ROOT = Path(__file__).resolve().parent
 CODE_FILES = ("collect.py", "llm.py", "prompts.py", "models.yaml")
@@ -76,13 +76,13 @@ def cost_of(usage: dict | None, price: list[float]) -> float:
     return (u.get("prompt_tokens", 0) * price[0] + u.get("completion_tokens", 0) * price[1]) / 1e6
 
 
-def plan(cfg: dict, n: int, tags: list[str] | None) -> list[dict]:
+def plan(cfg: dict, n: int, tags: list[str] | None, langs: tuple[str, ...] = LANGS) -> list[dict]:
     todo = []
     for i in range(n):  # sample by sample, so a stopped run leaves every cell equally full
         for m in cfg["models"]:
             if tags and m["tag"] not in tags:
                 continue
-            for lang in LANGS:
+            for lang in langs:
                 for scope in SCOPES:
                     todo.append({"key": f"{m['tag']}|{lang}|{scope}|{i}", "tag": m["tag"], "model": m["id"], "made_in": m["made_in"],
                                  "lang": lang, "scope": scope, "sample": i, "prompt": PROMPTS[lang, scope],
@@ -130,10 +130,16 @@ def check(run: str) -> None:
     used = Counter(r["code"] for r in rows)
     bad_prompt = sum(1 for r in rows if r["prompt"] != PROMPTS[r["lang"], r["scope"]])
     print(f"{run}: {len(rows)} replies; code fingerprint now {fp[:16]}")
+    known = json.loads((ROOT / "fingerprints.json").read_text()) if (ROOT / "fingerprints.json").exists() else {}  # earlier versions of the code
     for c, k in used.items():
-        print(f"  {k} replies made with {c[:16]}: " + ("matches the code in this repository" if c == fp else "DOES NOT MATCH the code in this repository"))
+        if c == fp:
+            print(f"  {k} replies made with {c[:16]}: matches the code in this repository")
+        elif c in known:
+            print(f"  {k} replies made with {c[:16]}: an earlier version of this code, commit {known[c]['commit']} ({known[c]['note']})")
+        else:
+            print(f"  {k} replies made with {c[:16]}: DOES NOT MATCH the code in this repository or any earlier version listed in fingerprints.json")
     print(f"  replies whose prompt differs from prompts.py: {bad_prompt}")
-    sys.exit(0 if set(used) == {fp} and not bad_prompt else 1)
+    sys.exit(0 if set(used) <= {fp} | set(known) and not bad_prompt else 1)
 
 
 def main() -> None:
@@ -141,6 +147,8 @@ def main() -> None:
     ap.add_argument("--run", help="name of the run; replies go to runs/<run>/")
     ap.add_argument("--n", type=int, default=40, help="replies per prompt per model")
     ap.add_argument("--models", nargs="+", metavar="TAG", help="only these models (tags from models.yaml)")
+    ap.add_argument("--langs", nargs="+", metavar="LANG", choices=LANGS + EXTRA_LANGS, default=list(LANGS),
+                    help=f"languages to ask in (default: {' '.join(LANGS)}; also available: {' '.join(EXTRA_LANGS)})")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and the estimated cost; make no calls")
     ap.add_argument("--check", metavar="RUN", help="confirm a saved run was made with the code now in this repository")
     args = ap.parse_args()
@@ -152,7 +160,7 @@ def main() -> None:
     run_dir = ROOT / "runs" / args.run
     out = run_dir / "responses.jsonl"
     done = {r["key"] for r in read_jsonl(out)}
-    todo = [t for t in plan(cfg, args.n, args.models) if t["key"] not in done]
+    todo = [t for t in plan(cfg, args.n, args.models, tuple(args.langs)) if t["key"] not in done]
     est = Counter()
     for t in todo:
         est[t["tag"]] += (EST_IN * t["_m"]["price"][0] + t["_m"]["est_out"] * t["_m"]["price"][1]) / 1e6

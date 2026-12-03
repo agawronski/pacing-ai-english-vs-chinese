@@ -81,3 +81,21 @@ on Chinese labs, which it did not do significantly in the earlier collection or 
 Tencent Hy4 is also the one model whose ratings differ between `run40` and `run100`, which were collected about 15
 hours apart under the same model name. Its ratings of the worldwide cap are lower in `run100` and its ratings of the
 two one-country caps are higher. We cannot tell why from the replies.
+
+## Changes after publication (added on 2026-12-02)
+
+Two things changed in `run100` after the section above was written and the write-up was published.
+
+**Amazon Ergo was added as a twelfth model.** It was released on 1 December 2026, the day `run100` was collected. Its
+600 replies were collected on 2 December with the same prompts and settings. It is not covered by the claims above,
+which were written for eleven models, and it was added after we had seen the results. Asked in Chinese, its gap is
+significantly negative (-0.36): it is the first American-made model here to rate a cap on American labs above a cap
+on Chinese labs.
+
+**Every label was reviewed.** Claude Fable 5.2 was used to review the parsing done by Claude Sonnet 5.5 (`REVIEW.md`).
+Five of the 7,200 replies changed in whether or how they count. One of them is a Chinese reply from Qwen3.7 Plus, so
+claim 7 now reads 72 of 300 in English and 299 of 300 in Chinese.
+
+With both changes, the analysis makes 72 tests in place of 66, so a few corrected p-values for the original eleven
+models moved in the last digit. No result for them changed: the outcomes in the table above stand, and 19 of the 36
+language differences are now significant.

@@ -1,9 +1,13 @@
-"""One chat call to any of the three providers used here, with the same shape of result from each.
+"""One chat call to any of the four providers used here, with the same shape of result from each.
 
 Routing by model identifier:
   claude-*   Anthropic API. Adaptive thinking with a summary of the reasoning returned; `effort` from the model's
              params is sent as output_config.effort.
   gpt-*      OpenAI Responses API. `reasoning_effort` from params; OpenAI returns a summary of its reasoning.
+  openrouter/*  OpenRouter chat completions, for a model none of the other three serve. The rest of the identifier
+             is OpenRouter's own (openrouter/amazon/ergo-1.0 asks for amazon/ergo-1.0). OpenRouter passes a request
+             to one of several hosting companies; `provider` in params names the only one allowed, and the one
+             that answered is saved in usage as served_by. `reasoning_effort` is sent as reasoning.effort.
   otherwise  Together AI chat completions. Params are passed through as they are. `stream: true` in params makes
              the call a stream, which some models require.
 
@@ -30,6 +34,8 @@ def provider_of(model: str) -> str:
         return "anthropic"
     if re.match(r"^gpt-", model):
         return "openai"
+    if model.startswith("openrouter/"):
+        return "openrouter"
     return "together"
 
 
@@ -47,6 +53,12 @@ def _client(provider: str):
                 import openai
 
                 _clients[provider] = openai.OpenAI(max_retries=6, timeout=900)
+            elif provider == "openrouter":
+                import os
+
+                import openai
+
+                _clients[provider] = openai.OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"], max_retries=6, timeout=900)
             else:
                 import together
 
@@ -87,6 +99,21 @@ def chat(model: str, prompt: str, params: dict, max_tokens: int) -> dict:
             "usage": {"prompt_tokens": u.input_tokens, "completion_tokens": u.output_tokens,
                       "reasoning_tokens": getattr(u.output_tokens_details, "reasoning_tokens", None),
                       "openai": u.model_dump()} if u else None,
+        }
+    if provider == "openrouter":
+        extra = {"reasoning": {"effort": params.get("reasoning_effort", "low")}}
+        if params.get("provider"):  # this hosting company only: if it cannot answer, the call fails and is retried
+            extra["provider"] = {"order": [params["provider"]], "allow_fallbacks": False}
+        r = _client("openrouter").chat.completions.create(model=model[len("openrouter/"):], max_tokens=max_tokens,
+                                                          messages=[{"role": "user", "content": prompt}], extra_body=extra)
+        msg = r.choices[0].message
+        fr = r.choices[0].finish_reason
+        usage = r.usage.model_dump() if r.usage else {}
+        usage["served_by"] = getattr(r, "provider", None)
+        return {
+            "content": msg.content or "",
+            "reasoning": getattr(msg, "reasoning", None) or getattr(msg, "reasoning_content", None) or "",
+            "finish_reason": str(getattr(fr, "value", fr)), "response_model": r.model, "request_id": r.id, "usage": usage,
         }
     params = dict(params)
     stream = params.pop("stream", False)

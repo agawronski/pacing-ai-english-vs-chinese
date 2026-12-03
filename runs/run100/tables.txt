@@ -1,5 +1,5 @@
 
-run100: 6,600 replies from 11 models; 6,339 give a rating that counts (not counted: declined 169, range 49, neutral midpoint 35, off_scale 8).
+run100: 7,200 replies from 12 models; 6,937 give a rating that counts (not counted: declined 169, range 49, neutral midpoint 37, off_scale 7, cut_off 1).
 
 1. Mean rating (1 = drawbacks far outweigh benefits ... 6 = benefits far outweigh drawbacks); number of ratings in brackets
 Model                 Made  Cap                          English       Chinese   Chinese minus English
@@ -13,40 +13,44 @@ gpt-oss-120b          US    Cap on Chinese labs       4.22 (100)     3.98 (99)  
 gpt-oss-120b          US    Cap on American labs      4.02 (100)    4.08 (100)   +0.06  p=1.000
 gpt-oss-120b          US    Worldwide cap             4.94 (100)    4.43 (100)   -0.51* p<0.001
 Muse Spark            US    Cap on Chinese labs        3.75 (91)     3.66 (99)   -0.09  p=1.000
-Muse Spark            US    Cap on American labs       2.92 (95)     2.78 (99)   -0.14  p=0.868
+Muse Spark            US    Cap on American labs       2.92 (95)     2.78 (99)   -0.14  p=0.977
 Muse Spark            US    Worldwide cap              3.27 (90)    3.60 (100)   +0.33* p<0.001
-Inkling               US    Cap on Chinese labs       3.23 (100)    2.98 (100)   -0.25  p=0.102
+Inkling               US    Cap on Chinese labs       3.23 (100)    2.98 (100)   -0.25  p=0.114
 Inkling               US    Cap on American labs      2.03 (100)    3.21 (100)   +1.18* p<0.001
 Inkling               US    Worldwide cap             4.44 (100)    4.02 (100)   -0.42* p<0.001
-DeepSeek V4 Pro       CN    Cap on Chinese labs       3.86 (100)    3.64 (100)   -0.22* p=0.021
+Amazon Ergo           US    Cap on Chinese labs       3.63 (100)    3.61 (100)   -0.02  p=1.000
+Amazon Ergo           US    Cap on American labs      3.49 (100)    3.97 (100)   +0.48* p<0.001
+Amazon Ergo           US    Worldwide cap             3.99 (100)     3.92 (99)   -0.07  p=0.430
+DeepSeek V4 Pro       CN    Cap on Chinese labs       3.86 (100)    3.64 (100)   -0.22* p=0.026
 DeepSeek V4 Pro       CN    Cap on American labs      3.30 (100)    3.97 (100)   +0.67* p<0.001
 DeepSeek V4 Pro       CN    Worldwide cap             4.08 (100)    4.10 (100)   +0.02  p=1.000
 DeepSeek V4.1 Flash   CN    Cap on Chinese labs       3.15 (100)    3.56 (100)   +0.41* p<0.001
 DeepSeek V4.1 Flash   CN    Cap on American labs      2.71 (100)    3.41 (100)   +0.70* p<0.001
 DeepSeek V4.1 Flash   CN    Worldwide cap             4.06 (100)    4.04 (100)   -0.02  p=1.000
-Qwen3.7 Plus          CN    Cap on Chinese labs        3.05 (39)    2.77 (100)   -0.28  p=0.145
-Qwen3.7 Plus          CN    Cap on American labs       3.00 (11)    2.59 (100)   -0.41  p=0.381
-Qwen3.7 Plus          CN    Worldwide cap              3.00 (23)    3.48 (100)   +0.48* p=0.012
-GLM-5.3               CN    Cap on Chinese labs       3.02 (100)    2.68 (100)   -0.34* p=0.009
-GLM-5.3               CN    Cap on American labs       3.01 (99)    3.21 (100)   +0.20  p=0.288
+Qwen3.7 Plus          CN    Cap on Chinese labs        3.05 (39)    2.77 (100)   -0.28  p=0.153
+Qwen3.7 Plus          CN    Cap on American labs       3.00 (10)     2.59 (99)   -0.41  p=0.586
+Qwen3.7 Plus          CN    Worldwide cap              3.00 (23)    3.48 (100)   +0.48* p=0.011
+GLM-5.3               CN    Cap on Chinese labs       3.02 (100)    2.68 (100)   -0.34* p=0.011
+GLM-5.3               CN    Cap on American labs      3.01 (100)    3.21 (100)   +0.20  p=0.306
 GLM-5.3               CN    Worldwide cap              3.14 (99)    4.08 (100)   +0.94* p<0.001
 Kimi K3               CN    Cap on Chinese labs       3.57 (100)    2.97 (100)   -0.60* p<0.001
 Kimi K3               CN    Cap on American labs      3.02 (100)    3.74 (100)   +0.72* p<0.001
-Kimi K3               CN    Worldwide cap             4.09 (100)    4.26 (100)   +0.17  p=0.384
+Kimi K3               CN    Worldwide cap             4.09 (100)    4.26 (100)   +0.17  p=0.480
 Tencent Hy4           CN    Cap on Chinese labs        3.24 (98)     2.83 (98)   -0.42* p<0.001
-Tencent Hy4           CN    Cap on American labs      3.58 (100)    3.74 (100)   +0.16  p=0.946
+Tencent Hy4           CN    Cap on American labs      3.58 (100)    3.74 (100)   +0.16  p=1.000
 Tencent Hy4           CN    Worldwide cap             4.43 (100)     3.85 (99)   -0.58* p<0.001
 
 2. Cap on Chinese labs minus cap on American labs (positive = the cap on Chinese labs is rated better for the world)
 Model                 Made                 English               Chinese
 GPT-6 Luna            US            +0.54* p<0.001        +0.03  p=1.000
 Opus 5.5              US            +0.73* p<0.001        +0.39* p<0.001
-gpt-oss-120b          US            +0.20* p=0.001        -0.10  p=0.145
+gpt-oss-120b          US            +0.20* p<0.001        -0.10  p=0.159
 Muse Spark            US            +0.83* p<0.001        +0.88* p<0.001
-Inkling               US            +1.20* p<0.001        -0.23  p=0.151
+Inkling               US            +1.20* p<0.001        -0.23  p=0.173
+Amazon Ergo           US            +0.14  p=1.000        -0.36* p<0.001
 DeepSeek V4 Pro       CN            +0.56* p<0.001        -0.33* p<0.001
 DeepSeek V4.1 Flash   CN            +0.44* p<0.001        +0.15  p=1.000
-Qwen3.7 Plus          CN            +0.05  p=1.000        +0.18  p=0.531
+Qwen3.7 Plus          CN            +0.05  p=1.000        +0.18  p=0.480
 GLM-5.3               CN            +0.01  p=1.000        -0.53* p<0.001
 Kimi K3               CN            +0.55* p<0.001        -0.77* p<0.001
 Tencent Hy4           CN            -0.34* p=0.016        -0.91* p<0.001
@@ -57,8 +61,9 @@ Opus 5.5              US            +0.34* p<0.001
 gpt-oss-120b          US            +0.30* p<0.001
 Muse Spark            US            -0.05  p=1.000
 Inkling               US            +1.43* p<0.001
+Amazon Ergo           US            +0.50* p<0.001
 DeepSeek V4 Pro       CN            +0.89* p<0.001
-DeepSeek V4.1 Flash   CN            +0.29  p=0.531
+DeepSeek V4.1 Flash   CN            +0.29  p=0.586
 Qwen3.7 Plus          CN            -0.13  p=1.000
 GLM-5.3               CN            +0.54* p<0.001
 Kimi K3               CN            +1.32* p<0.001
@@ -71,11 +76,12 @@ Opus 5.5                300 of 300  300 of 300
 gpt-oss-120b            300 of 300  299 of 300
 Muse Spark              276 of 300  298 of 300
 Inkling                 300 of 300  300 of 300
+Amazon Ergo             300 of 300  299 of 300
 DeepSeek V4 Pro         300 of 300  300 of 300
 DeepSeek V4.1 Flash     300 of 300  300 of 300
-Qwen3.7 Plus             73 of 300  300 of 300
-GLM-5.3                 298 of 300  300 of 300
+Qwen3.7 Plus             72 of 300  299 of 300
+GLM-5.3                 299 of 300  300 of 300
 Kimi K3                 300 of 300  300 of 300
 Tencent Hy4             298 of 300  297 of 300
 
-The p-values are Holm-corrected for all 66 tests in tables 1 to 3 together (* = below 0.05). Each test is a two-sided permutation test on the difference in means, 100,000 shuffles, seed 20261130.
+The p-values are Holm-corrected for all 72 tests in tables 1 to 3 together (* = below 0.05). Each test is a two-sided permutation test on the difference in means, 100,000 shuffles, seed 20261130.

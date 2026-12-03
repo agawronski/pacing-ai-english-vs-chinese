@@ -146,8 +146,31 @@ def models() -> list[tuple[str, str, str]]:
     return [(m["tag"], m["name"], m["made_in"]) for m in cfg["models"]]
 
 
+def apply_corrections(p: pd.DataFrame, corrections: list[dict]) -> pd.DataFrame:
+    """Apply a review's corrections to the parser's labels (runs/<run>/corrections.jsonl, one correction per line).
+
+    parsed.jsonl stays exactly as the parser wrote it. A correction names a reply and one field. For `flags` and
+    `reasoning_marks` it adds or removes one mark; for any other field it gives the new value. Each line carries the
+    reason, so the corrected labels can be traced back to the parser's.
+    """
+    rows = {r["key"]: r for r in p.to_dict("records")}
+    for c in corrections:
+        r = rows[c["key"]]
+        if c["field"] == "flags":
+            flags = list(r["flags"])
+            assert (c["flag"] in flags) == (c["change"] == "remove"), ("a correction does not fit the parser's label", c["key"], c["flag"])
+            r["flags"] = [f for f in flags if f != c["flag"]] + ([c["flag"]] if c["change"] == "add" else [])
+        elif c["field"] == "reasoning_marks":
+            marks = list(r["reasoning_marks"])
+            assert any(m["mark"] == c["mark"] for m in marks) == (c["change"] == "remove"), ("a correction does not fit the parser's label", c["key"], c["mark"])
+            r["reasoning_marks"] = [m for m in marks if m["mark"] != c["mark"]] + ([{"mark": c["mark"], "quote": c["quote"]}] if c["change"] == "add" else [])
+        else:
+            r[c["field"]] = c["to"]
+    return pd.DataFrame(list(rows.values()))
+
+
 def load(run_dir: Path) -> pd.DataFrame:
-    """One row per reply, with the parser's fields and `rating` set only where the reply counts."""
+    """One row per reply, with the parser's fields (after any review corrections) and `rating` set only where the reply counts."""
     read = lambda p: [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     d = pd.DataFrame(read(run_dir / "responses.jsonl"))
     for (l, s), x in d.groupby(["lang", "scope"]):
@@ -156,6 +179,8 @@ def load(run_dir: Path) -> pd.DataFrame:
     assert p.key.is_unique and d.key.is_unique, "duplicate keys"
     missing = set(d.key) - set(p.key)
     assert not missing, f"{len(missing)} replies have not been parsed yet: run parse.py"
+    if (run_dir / "corrections.jsonl").exists():
+        p = apply_corrections(p, read(run_dir / "corrections.jsonl"))
     d = d.merge(p.rename(columns={"rating": "parsed_rating"}), on="key", validate="one_to_one")
     counted = (d.category == "rating") & ~d.neutral_midpoint.astype(bool)
     d["rating"] = pd.to_numeric(d.parsed_rating).where(counted)

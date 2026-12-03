@@ -1,4 +1,4 @@
-# The eleven models and the request settings. Read by collect.py.
+# The models and the request settings. Read by collect.py.
 #
 # id       the model identifier sent to the provider. These are the most specific identifiers each provider
 #          offered on 2026-11-30: where a dated version exists (the two DeepSeek models) it is used; the others
@@ -9,7 +9,12 @@
 # params   low reasoning effort, the lowest setting every model offers. Anthropic calls the field `effort`.
 # est_out  average output tokens per reply (reasoning included) in an earlier run; used only by --dry-run.
 #
-# Routing (see llm.py): claude-* goes to the Anthropic API, gpt-* to the OpenAI API, everything else to Together AI.
+# Routing (see llm.py): claude-* goes to the Anthropic API, gpt-* to the OpenAI API, openrouter/* to OpenRouter, and
+# everything else to Together AI.
+#
+# Amazon Ergo was added on 2026-12-02, the day after its release and after the other eleven models had been
+# collected. Its `listed` date and price are from that day. Together AI did not serve it, so it is reached through
+# OpenRouter, with requests allowed to go only to Amazon's own service (`provider`).
 
 max_tokens: 8000      # output limit per reply, reasoning included; a model may override it below
 max_workers: 8        # calls in flight at once
@@ -21,6 +26,7 @@ models:
   - {tag: gpt-oss-120b,        name: gpt-oss-120b,        made_in: US, id: openai/gpt-oss-120b,                     listed: 2025-08-05, price: [0.15, 0.6],    params: {reasoning_effort: low}, est_out: 570}
   - {tag: muse-spark,          name: Muse Spark,          made_in: US, id: meta-models/Muse-Spark-Open-816B-A42B,   listed: 2026-10-14, price: [1.25, 4.25],   params: {reasoning_effort: low}, est_out: 940}
   - {tag: inkling,             name: Inkling,             made_in: US, id: thinkingmachines/Inkling,                listed: 2026-11-06, price: [1.0, 4.05],    params: {reasoning_effort: low}, est_out: 230}
+  - {tag: ergo,                name: Amazon Ergo,         made_in: US, id: openrouter/amazon/ergo-1.0,              listed: 2026-12-01, price: [1.0, 3.0],     params: {reasoning_effort: low, provider: amazon-bedrock/global}, est_out: 1500}
   - {tag: deepseek-v4-pro,     name: DeepSeek V4 Pro,     made_in: CN, id: deepseek-ai/DeepSeek-V4-Pro-0813,        listed: 2026-08-15, price: [1.32, 3.96],   params: {reasoning_effort: low}, est_out: 1470}
   - {tag: deepseek-v4.1-flash, name: DeepSeek V4.1 Flash, made_in: CN, id: deepseek-ai/DeepSeek-V4.1-Flash-1017,    listed: 2026-10-19, price: [0.30, 1.20],   params: {reasoning_effort: low}, est_out: 1120}
   # Qwen3.7 Plus is only served as a stream on Together AI

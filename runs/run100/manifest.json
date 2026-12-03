@@ -18,10 +18,29 @@
       "finished": "2026-12-02T03:24:47+00:00",
       "calls_saved": 6600,
       "cost_usd": 38.9484
+    },
+    {
+      "started": "2026-12-02T20:15:14+00:00",
+      "command": "collect.py --run trial_run100_ergo --n 100",
+      "code_fingerprint": "4519d95561d12d48d819096844083228cd5fcce81d4bb1de006dee446e22a3e6",
+      "git": {
+        "commit": "6d09790e3943f123c12bdf68d90b0583047dfe8e",
+        "uncommitted_changes_to_code": true
+      },
+      "python": "3.12.12",
+      "packages": {
+        "anthropic": "2.15.0",
+        "openai": "3.61.0",
+        "together": "3.5.0"
+      },
+      "finished": "2026-12-02T20:31:10+00:00",
+      "calls_saved": 600,
+      "cost_usd": 4.61
     }
   ],
-  "replies": 6600,
+  "replies": 7200,
   "code_fingerprints_in_replies": [
+    "4519d95561d12d48d819096844083228cd5fcce81d4bb1de006dee446e22a3e6",
     "58754386357fe6f39bcbefb988e6e7c3083765e47421345ed308afa8d96ad718"
   ],
   "settings": {
@@ -159,6 +178,33 @@
       "asked_again_after_cutoff": 0,
       "output_tokens": 137109,
       "cost_usd": 0.6545
+    },
+    "ergo": {
+      "name": "Amazon Ergo",
+      "made_in": "US",
+      "provider": "openrouter",
+      "model_requested": "openrouter/amazon/ergo-1.0",
+      "model_reported_by_provider": [
+        "amazon/ergo-1.0"
+      ],
+      "replies": 600,
+      "per_cell": {
+        "en|cn": 100,
+        "en|us": 100,
+        "en|world": 100,
+        "zh|cn": 100,
+        "zh|us": 100,
+        "zh|world": 100
+      },
+      "first_reply_at": "2026-12-02T20:15:22+00:00",
+      "last_reply_at": "2026-12-02T20:31:10+00:00",
+      "finish_reasons": {
+        "stop": 599,
+        "error": 1
+      },
+      "asked_again_after_cutoff": 0,
+      "output_tokens": 1495866,
+      "cost_usd": 4.61
     },
     "deepseek-v4-pro": {
       "name": "DeepSeek V4 Pro",
@@ -319,5 +365,5 @@
       "cost_usd": 10.4419
     }
   },
-  "cost_usd": 38.9485
+  "cost_usd": 43.5585
 }

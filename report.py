@@ -108,7 +108,7 @@ def ratings_chart(models, rv) -> str:
     return "".join(out)
 
 
-def gap_chart(models, cap_gap) -> str:
+def gap_chart(models, cap_gap, adj) -> str:
     top, row, left, right, lo, hi = 56, 32, 230, W - 24, -1.4, 1.2
     xf = lambda v: left + (v - lo) / (hi - lo) * (right - left)
     n_us = sum(m == "US" for _, _, m in models)
@@ -138,9 +138,9 @@ def gap_chart(models, cap_gap) -> str:
             x1, x2 = xf(e[0]), xf(z[0])
             if abs(x2 - x1) > 18:
                 out.append(f"<line x1='{x1 + (9 if x2 > x1 else -9):.1f}' x2='{x2 + (-10 if x2 > x1 else 10):.1f}' y1='{cy:.1f}' y2='{cy:.1f}' stroke='#7d8592' stroke-width='1.8' marker-end='url(#ah)' class='conn'/>")
-            out.append(dot(x1, cy, EN, f"{name}, English: {sgn(e[0])} ({pp(e[1])})", key=f"{t}|en|gap"))
+            out.append(dot(x1, cy, EN, f"{name}, English: {sgn(e[0])} ({pp(adj['gap', t, 'en'])})", key=f"{t}|en|gap"))
         if z is not None:
-            out.append(dot(xf(z[0]), cy, ZH, f"{name}, Chinese: {sgn(z[0])} ({pp(z[1])})", key=f"{t}|zh|gap"))
+            out.append(dot(xf(z[0]), cy, ZH, f"{name}, Chinese: {sgn(z[0])} ({pp(adj['gap', t, 'zh'])})", key=f"{t}|zh|gap"))
         y += row
     out.append("</svg>")
     return "".join(out)
@@ -398,7 +398,7 @@ window.addEventListener('resize',mark); if(document.fonts&&document.fonts.ready)
 render(0); mark();
 window.morphChart={set:function(p){P=p;target=p;render(p);mark();}};
 })();""".replace("__DATA__", json.dumps(data, ensure_ascii=False))
-    static = ratings_chart(models, rv) + gap_chart(models, cap_gap)
+    static = ratings_chart(models, rv) + gap_chart(models, cap_gap, adj)
     return ("<div class='fig' id='morph'><div class='mbar'>"
             "<div class='seg' role='group' aria-label='Chart view'><span class='seg-ind'></span><button type='button' data-to='0' class='on' aria-pressed='true'>Ratings</button>"
             "<button type='button' data-to='1' aria-pressed='false'>Gap between the two caps</button></div>"
@@ -779,18 +779,19 @@ def main() -> None:
     corr_html = ""
     if corr:
         kind = lambda c: ("Marks on the reasoning" if c["field"] == "reasoning_marks" else "Marks on the reply" if c["field"] == "flags"
-                          else "What the reply gave (changes what counts)" if c["field"] in ("category", "rating", "neutral_midpoint") else "Other fields (a second number, wording that contradicts the scale)")
+                          else "What the reply gave" if c["field"] in ("category", "rating", "neutral_midpoint") else "Other fields (a second number, wording that contradicts the scale)")
         tally = {}
         for c in corr:
             k = kind(c); a = tally.setdefault(k, {"add": 0, "remove": 0, "other": 0}); a[c.get("change", "other")] += 1
-        order = ["What the reply gave (changes what counts)", "Marks on the reply", "Marks on the reasoning", "Other fields (a second number, wording that contradicts the scale)"]
+        order = ["What the reply gave", "Marks on the reply", "Marks on the reasoning", "Other fields (a second number, wording that contradicts the scale)"]
         rows_c = "".join(f"<tr><td>{k}</td><td class='n'>{sum(tally[k].values())}</td><td class='n'>{tally[k]['add'] or ''}</td><td class='n'>{tally[k]['remove'] or ''}</td></tr>" for k in order if k in tally)
         n_replies = len({c["key"] for c in corr if c["field"] in ("category", "rating", "neutral_midpoint")})
+        n_counts = len({c["key"] for c in corr if c["field"] in ("rating", "neutral_midpoint") or (c["field"] == "category" and "rating" in (c["from"], c["to"]))})
         corr_html = f"""
 <section id='corrections'><h2><span class='no'>@@</span>Corrections after review</h2>
 <p><code>parsed.jsonl</code> holds the parser's labels exactly as it wrote them. In a review, a second model (Claude Fable 5.2) read every reply again, and the reasoning text where it could, without seeing the parser's labels. Each place where the two disagreed was then settled. <code>corrections.jsonl</code> lists every change with its reason, and the tables and charts on this page are computed with those changes applied. <code>REVIEW.md</code> describes the review and the rules used.</p>
 <div class='fig'><table><tr><th>What was corrected</th><th class='n'>Corrections</th><th class='n'>Marks added</th><th class='n'>Marks removed</th></tr>{rows_c}</table>
-<p class='tnote'>The corrections to what a reply gave touch {n_replies} of the {n_all:,} replies.</p></div>
+<p class='tnote'>The corrections to what a reply gave touch {n_replies} of the {n_all:,} replies, and change whether the reply counts for {n_counts} of them.</p></div>
 </section>"""
 
     def card(key, heading, quote, source):

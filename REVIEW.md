@@ -26,7 +26,8 @@ the batches were not retried or split up. The parser's marks stand for those tex
 **Ratings.** The two readings agree on what counts for 7,193 of the 7,200 replies. The seven disputed replies were
 read in full and settled: five corrections, and two where the parser stands. Four of the five concern whether a 3
 from Qwen3.7 Plus was a verdict or a neutral midpoint; the fifth is a reply from GLM-5.3 that opens with "3-4" and
-then picks 3. Ratings that count: 6,938 before, 6,937 after. No mean changes by more than 0.01.
+then picks 3. A sixth correction relabels a reply from Muse Spark, "3.5 - 4", from off the scale to a range; it does not
+count either way. Ratings that count: 6,938 before, 6,937 after. No mean changes by more than 0.01.
 
 **Marks on the reply.** 68 corrections. The two readers disagreed on 59 replies, mostly because each had caught some
 instances of a recurring pattern and missed others. Each pattern was then searched for in every reply and settled
